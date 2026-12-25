@@ -1,12 +1,12 @@
 # Postiz sur Dokploy
 
-Le fichier de déploiement est `docker-compose.dokploy.yml`. Dokploy construit l’image applicative Postiz depuis le dépôt avec `Dockerfile.dev` ; cette image unique embarque frontend, backend et orchestrator. PostgreSQL, Redis, Temporal et Elasticsearch restent des images upstream.
+Le fichier de déploiement est `docker-compose.vps.yml`. Dokploy construit l’image applicative Postiz depuis le dépôt avec `Dockerfile.dev` ; cette image unique embarque frontend, backend et orchestrator. PostgreSQL, Redis, Temporal et Elasticsearch restent des images upstream.
 
 ## Configuration Dokploy
 
 1. Créer un projet Dokploy puis un service **Compose / Docker Compose**.
 2. Connecter le fork GitHub et la branche ou le tag source à déployer.
-3. Définir le chemin Compose : `./docker-compose.dokploy.yml`.
+3. Définir le chemin Compose : `./docker-compose.vps.yml`.
 4. Ajouter les variables suivantes dans l'onglet **Environment** de Dokploy :
 
 ```text
