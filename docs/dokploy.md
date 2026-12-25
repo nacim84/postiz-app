@@ -1,11 +1,11 @@
 # Postiz sur Dokploy
 
-Le fichier de déploiement est `docker-compose.dokploy.yml`. Il utilise l'image officielle Postiz et inclut PostgreSQL, Redis, Temporal, Elasticsearch et l'interface Temporal.
+Le fichier de déploiement est `docker-compose.dokploy.yml`. Dokploy construit l’image applicative Postiz depuis le dépôt avec `Dockerfile.dev` ; cette image unique embarque frontend, backend et orchestrator. PostgreSQL, Redis, Temporal et Elasticsearch restent des images upstream.
 
 ## Configuration Dokploy
 
 1. Créer un projet Dokploy puis un service **Compose / Docker Compose**.
-2. Connecter le dépôt GitHub et la branche à déployer.
+2. Connecter le fork GitHub et la branche ou le tag source à déployer.
 3. Définir le chemin Compose : `./docker-compose.dokploy.yml`.
 4. Ajouter les variables suivantes dans l'onglet **Environment** de Dokploy :
 
@@ -17,7 +17,7 @@ JWT_SECRET=<long-secret-aleatoire>
 POSTIZ_DB_PASSWORD=<mot-de-passe-postgres>
 ```
 
-`BACKEND_INTERNAL_URL`, `POSTIZ_DB_USER`, `POSTIZ_DB_NAME`, `DISABLE_REGISTRATION`, `RUN_CRON`, `STORAGE_PROVIDER`, `API_LIMIT` et `POSTIZ_IMAGE` ont des valeurs par défaut dans le Compose. Pour une version reproductible, définir `POSTIZ_IMAGE` sur un tag Postiz validé plutôt que `latest`.
+`BACKEND_INTERNAL_URL`, `POSTIZ_DB_USER`, `POSTIZ_DB_NAME`, `DISABLE_REGISTRATION`, `RUN_CRON`, `STORAGE_PROVIDER` et `API_LIMIT` ont des valeurs par défaut dans le Compose. Le build renseigne `NEXT_PUBLIC_VERSION` via `POSTIZ_VERSION` (valeur par défaut : `self-hosted`) ; choisir un commit ou un tag du fork dans Dokploy pour figer le code source déployé.
 
 Générer `POSTIZ_DB_PASSWORD` avec des caractères compatibles URL, par exemple `openssl rand -hex 32`. Le Compose insère cette valeur dans `DATABASE_URL` ; des caractères comme `@`, `#`, `:` ou `/` doivent être encodés et peuvent sinon empêcher Postiz de se connecter à PostgreSQL.
 

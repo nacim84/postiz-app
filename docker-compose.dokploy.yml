@@ -1,6 +1,10 @@
 services:
   postiz:
-    image: ${POSTIZ_IMAGE:-ghcr.io/gitroomhq/postiz-app:latest}
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+      args:
+        NEXT_PUBLIC_VERSION: ${POSTIZ_VERSION:-self-hosted}
     restart: unless-stopped
     env_file:
       - path: .env
