@@ -19,6 +19,8 @@ POSTIZ_DB_PASSWORD=<mot-de-passe-postgres>
 
 `BACKEND_INTERNAL_URL`, `POSTIZ_DB_USER`, `POSTIZ_DB_NAME`, `DISABLE_REGISTRATION`, `RUN_CRON`, `STORAGE_PROVIDER`, `API_LIMIT` et `POSTIZ_IMAGE` ont des valeurs par défaut dans le Compose. Pour une version reproductible, définir `POSTIZ_IMAGE` sur un tag Postiz validé plutôt que `latest`.
 
+Générer `POSTIZ_DB_PASSWORD` avec des caractères compatibles URL, par exemple `openssl rand -hex 32`. Le Compose insère cette valeur dans `DATABASE_URL` ; des caractères comme `@`, `#`, `:` ou `/` doivent être encodés et peuvent sinon empêcher Postiz de se connecter à PostgreSQL.
+
 Le Compose charge aussi le `.env` généré par Dokploy dans le conteneur Postiz. Les clés facultatives peuvent donc être ajoutées directement dans Dokploy, notamment :
 
 - `OPENAI_API_KEY` ;

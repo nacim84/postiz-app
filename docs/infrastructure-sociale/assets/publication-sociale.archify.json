@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Publication sociale · architecture cible",
+    "output": ".archify/publication-sociale.html",
+    "quality_profile": "showcase",
+    "legend": { "mode": "hidden" }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "editor", "type": "external", "icon": "person", "label": "Équipe éditoriale", "sublabel": "Valide la publication" },
+    { "id": "milbee", "type": "backend", "label": "MilBee", "sublabel": "Tour de contrôle" },
+    { "id": "opentv", "type": "backend", "label": "OpenTV", "sublabel": "Studio de production" },
+    { "id": "postiz", "type": "backend", "label": "Postiz", "sublabel": "Planifie et distribue" },
+    { "id": "social", "type": "external", "label": "Réseaux sociaux", "sublabel": "Pilote proposé : Instagram" }
+  ],
+  "connections": [
+    { "id": "brief", "from": "editor", "to": "milbee", "label": "Brief + validation", "variant": "emphasis" },
+    { "id": "produce", "from": "milbee", "to": "opentv", "label": "1. Lance et suit · REST", "variant": "emphasis" },
+    { "id": "media", "from": "opentv", "to": "milbee", "label": "2. Livre les médias" },
+    { "id": "submit", "from": "milbee", "to": "postiz", "label": "3. Transmet après accord", "variant": "emphasis" },
+    { "id": "publish", "from": "postiz", "to": "social", "label": "4. Publie à l’heure prévue", "variant": "emphasis" },
+    { "id": "status", "from": "postiz", "to": "milbee", "label": "5. Statut lu par MilBee" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Le transfert n’est pas un partage d’accès", "items": ["MilBee télécharge les fichiers privés d’OpenTV, puis les téléverse dans Postiz via son API publique (authentifiée). Les réseaux récupèrent la copie servie par Postiz, jamais les originaux OpenTV."] },
+    { "dot": "amber", "title": "Programmé ne veut pas dire publié", "items": ["MilBee relit le statut dans Postiz avant d’annoncer la publication. Si la création du post reste incertaine après un timeout, MilBee rapproche les résultats avant toute relance."] }
+  ]
+}
